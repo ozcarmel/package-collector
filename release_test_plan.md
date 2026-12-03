@@ -176,6 +176,45 @@ The rules test suite should verify:
 
 ## Browser Regression Coverage
 
+### Home Package Creation Date (2026-12-03)
+
+Scope: add `DD/MM` below the waiting status on Home only. Use `createdAt` in
+`Asia/Jerusalem`; never substitute `updatedAt` or invent dates for older records.
+Keep recipient/location typography, WhatsApp/remove permissions and status actions unchanged.
+
+- Unit: zero-padded day/month, Israel midnight/year/DST boundaries, missing and
+  malformed creation timestamps. Editing a package must not change its creation date.
+- E2E: short one-line name, two-/three-line names, mixed Hebrew/English,
+  hyphens/parentheses and a long unbroken token. Test owned/non-owned cards at
+  320, 375, 414 and 1280px widths, including resizing after the first render.
+- Geometry: status center follows the complete name block; date follows the pickup
+  location unless that would leave less than 6px below the badge. No overlaps,
+  cropped name/date, horizontal overflow, or movement of the WhatsApp slot.
+- Typography: name/location keep their existing 15px/12px sizes; date is 11px,
+  normal-weight Heebo, LTR. Test font readiness and enlarged text.
+- Regression: missing/invalid dates show no fabricated date; collected/delivered
+  cards stay unchanged. Waiting-status navigation, WhatsApp and remove still work.
+- Existing-user audit: read only `users.fullName`, run the longest names against
+  local demo fixtures. Keep personal names/results in ignored `output/`, not Git.
+- Run lint, typecheck, all unit tests, all Firestore emulator rules tests, the full
+  Playwright suite, and a production build. All data-changing tests are local/demo
+  or emulator only. Review screenshots of both short and wrapped names.
+- Commit on a feature branch, push, and open a PR. Do not merge or deploy as part
+  of this change without approval.
+
+Verification on 2026-12-03:
+
+- Lint, typecheck, application production build and Functions build passed.
+- Unit: 100 passed. Firestore rules emulator: 35 passed. Browser suite: 29 passed,
+  including the optional existing-name audit; no skipped tests in this run.
+- Read-only audit: 123 distinct existing names. Wrapped at 320/375/414px:
+  65/3/1 respectively. All passed the alignment and minimum-gap assertions.
+- Browser tests ran against local demo mode at port 3003 using `next dev --webpack`
+  and `PLAYWRIGHT_BASE_URL`; the normal Turbopack test server returned 404 after a
+  restart. The production Turbopack build passed. No production data was changed.
+- The click regression caught during development (active-state transform overriding
+  the badge alignment) was fixed and the entire browser suite rerun successfully.
+
 Playwright should fail the release if any of these appear:
 
 - React hydration warning.

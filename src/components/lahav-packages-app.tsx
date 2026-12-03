@@ -34,6 +34,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa6";
 import type { CSSProperties, ReactNode } from "react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { HomePackageHeader } from "@/components/home-package-header";
 import { buildAdminPickupConfirmations } from "@/lib/admin-pickup-confirmations";
 import { getConfiguredOperationsRepository } from "@/lib/app-repository";
 import type { RevealedSensitivePackageDetails } from "@/lib/app-repository-contract";
@@ -3458,29 +3459,26 @@ export function LahavPackagesApp() {
       <div className="card package-card">
         <PackageContactButton pkg={pkg} />
         <div className="package-main">
-          <div className="package-top">
-            <div>
-              <div className="package-name">{pkg.ownerName}</div>
-              <div className="package-meta">
-                {getLocationName(state.pickupLocations, pkg.pickupLocationId)}
-              </div>
-            </div>
-            <div className="package-status-actions">
-              <span className="package-remove-slot">
-                {canRemoveOwnPackage ? (
-                  <button
-                    aria-label="הסר חבילה"
-                    className="package-remove-button"
-                    disabled={adminActionId !== null}
-                    onClick={() => requestOwnerRemovePackage(pkg.id)}
-                    title="הסר חבילה"
-                    type="button"
-                  >
-                    <Trash2 />
-                  </button>
-                ) : null}
-              </span>
-              {homeStatusBucket === "waiting" ? (
+          <HomePackageHeader
+            name={pkg.ownerName}
+            location={getLocationName(state.pickupLocations, pkg.pickupLocationId)}
+            createdAt={homeStatusBucket === "waiting" ? pkg.createdAt : undefined}
+            removeAction={
+              canRemoveOwnPackage ? (
+                <button
+                  aria-label="הסר חבילה"
+                  className="package-remove-button"
+                  disabled={adminActionId !== null}
+                  onClick={() => requestOwnerRemovePackage(pkg.id)}
+                  title="הסר חבילה"
+                  type="button"
+                >
+                  <Trash2 />
+                </button>
+              ) : null
+            }
+            status={
+              homeStatusBucket === "waiting" ? (
                 <button
                   className={`${homePackageStatusBadgeClass(pkg)} status-action-badge package-status-slot`}
                   onClick={() => openPickupScreenForLocation(pkg.pickupLocationId)}
@@ -3501,9 +3499,9 @@ export function LahavPackagesApp() {
                 <span className={`${homePackageStatusBadgeClass(pkg)} package-status-slot`}>
                   {homePackageStatusLabel(pkg)}
                 </span>
-              )}
-            </div>
-          </div>
+              )
+            }
+          />
           {detailBadge ? (
             <span className={detailBadge.className}>
               {detailBadge.icon}
