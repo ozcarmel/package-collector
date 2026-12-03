@@ -1444,6 +1444,61 @@ form.stack,
   line-height: 1.3;
 }
 
+.package-identity {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.package-top-with-date {
+  align-items: flex-start;
+  min-height: var(--package-date-bottom, 43px);
+}
+
+.package-top-with-date .package-status-actions {
+  position: relative;
+  height: 0;
+  align-self: flex-start;
+  align-items: start;
+}
+
+.package-status-date {
+  position: relative;
+  width: 96px;
+  direction: rtl;
+}
+
+.package-status-date .package-status-slot {
+  position: absolute;
+  top: var(--package-name-center, 9px);
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.package-status-date .status-action-badge:active {
+  transform: translateY(calc(-50% + 1px));
+}
+
+.package-created-date {
+  position: absolute;
+  top: var(--package-date-center, 35px);
+  left: 0;
+  width: 96px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.package-top-with-date .package-remove-slot {
+  position: relative;
+  top: var(--package-name-center, 9px);
+  transform: translateY(-50%);
+}
+
 .package-note {
   border-top: 1px solid var(--line);
   padding-top: 8px;
